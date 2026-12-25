@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sudoku — Play & Solve</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="title-group">
+        <h1>Sudoku</h1>
+        <p class="subtitle">Clean playable board with hints, notes &amp; instant answer options</p>
+      </div>
+      <div class="status-bar">
+        <div class="stat">
+          <span class="stat-label">Difficulty</span>
+          <select id="difficulty-select" aria-label="Select difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Mistakes</span>
+          <span id="mistakes-count" class="stat-value">0 / 3</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Time</span>
+          <span id="timer" class="stat-value">00:00</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <section class="board-section" aria-label="Sudoku Board">
+        <div id="sudoku-board" class="sudoku-board" role="grid" aria-label="9 by 9 Sudoku grid"></div>
+        <div id="message-banner" class="message-banner" role="status" aria-live="polite"></div>
+      </section>
+
+      <aside class="controls-section" aria-label="Game Controls and Answering Options">
+        <div class="control-card">
+          <h2>Answering Options</h2>
+          <div class="tool-grid">
+            <button id="btn-undo" class="tool-btn" type="button" title="Undo last move (Ctrl+Z)">
+              <span class="tool-icon">↶</span>
+              <span>Undo</span>
+            </button>
+            <button id="btn-erase" class="tool-btn" type="button" title="Clear selected cell (Backspace)">
+              <span class="tool-icon">⌫</span>
+              <span>Erase</span>
+            </button>
+            <button id="btn-notes" class="tool-btn" type="button" aria-pressed="false" title="Toggle pencil notes (N)">
+              <span class="tool-icon">✎</span>
+              <span>Notes: <strong id="notes-state">OFF</strong></span>
+            </button>
+            <button id="btn-hint" class="tool-btn" type="button" title="Fill one cell with the right answer (H)">
+              <span class="tool-icon">💡</span>
+              <span>Hint</span>
+            </button>
+          </div>
+
+          <div class="number-pad" aria-label="Number pad">
+            <button class="num-btn" data-num="1" type="button">1</button>
+            <button class="num-btn" data-num="2" type="button">2</button>
+            <button class="num-btn" data-num="3" type="button">3</button>
+            <button class="num-btn" data-num="4" type="button">4</button>
+            <button class="num-btn" data-num="5" type="button">5</button>
+            <button class="num-btn" data-num="6" type="button">6</button>
+            <button class="num-btn" data-num="7" type="button">7</button>
+            <button class="num-btn" data-num="8" type="button">8</button>
+            <button class="num-btn" data-num="9" type="button">9</button>
+          </div>
+
+          <label class="toggle-row">
+            <input id="auto-check-toggle" type="checkbox" checked />
+            <span>Auto-check mistakes as I type</span>
+          </label>
+        </div>
+
+        <div class="control-card">
+          <h2>Puzzle Actions</h2>
+          <div class="action-stack">
+            <button id="btn-check" class="action-btn secondary" type="button">Check My Answers</button>
+            <button id="btn-solve" class="action-btn accent" type="button">Show Full Solution</button>
+            <div class="action-row">
+              <button id="btn-reset" class="action-btn secondary" type="button">Reset Board</button>
+              <button id="btn-new-game" class="action-btn primary" type="button">New Game</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="shortcuts-hint">
+          Tips: Click a cell or use arrow keys to move. Press <code>1–9</code> to answer, <code>N</code> for notes, <code>H</code> for a hint, and <code>Backspace</code> to erase.
+        </p>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
